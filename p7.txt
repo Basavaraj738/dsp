@@ -1,0 +1,56 @@
+Linear
+import matplotlib
+matplotlib.use('TkAgg') # Change to a valid backend like 'TkAgg'
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn import datasets, linear_model
+import pandas as pd
+df = pd.read_csv("Housing.csv")
+Y = df['price']
+X = df['lotsize']
+X=X.values.reshape(len(X),1)
+Y=Y.values.reshape(len(Y),1)
+X_train = X[:-250]
+X_test = X[-250:]
+Y_train = Y[:-250]
+Y_test = Y[-250:]
+plt.scatter(X_test, Y_test, color='black')
+plt.title('Test Data')
+plt.xlabel('Size')
+plt.ylabel('Price')
+plt.xticks(())
+plt.yticks(())
+regr = linear_model.LinearRegression()
+regr.fit(X_train, Y_train)
+plt.plot(X_test, regr.predict(X_test), color='red',linewidth=3)
+plt.show()
+
+
+
+
+
+
+Nonlinear
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+import matplotlib.pyplot as plt
+housing_data = pd.read_csv("Housing.csv")
+X = housing_data[['lotsize']]
+Y = housing_data['price']
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2,
+random_state=42)
+poly = PolynomialFeatures(degree=3)
+X_poly_train = poly.fit_transform(X_train)
+X_poly_test = poly.transform(X_test)
+model = LinearRegression()
+model.fit(X_poly_train, Y_train)
+Y_pred = model.predict(X_poly_test)
+plt.scatter(X_test, Y_test, color='black', label='Actual')
+plt.scatter(X_test, Y_pred, color='red', label='Predicted')
+plt.title('Non-linear Regression (Polynomial) - Actual vs Predicted')
+plt.xlabel('Lot Size')
+plt.ylabel('Price')
+plt.legend()
+plt.show()

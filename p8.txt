@@ -1,0 +1,52 @@
+Binomial
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+x, y = load_breast_cancer(return_X_y=True)
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.20,
+random_state=23)
+clf = LogisticRegression(random_state=0, max_iter=5000)
+clf.fit(x_train, y_train)
+y_pred = clf.predict(x_test)
+acc = accuracy_score(y_test, y_pred)
+print("Logistic regression model accuracy (in %): ", acc * 100)
+
+
+
+
+
+Multinomial
+from sklearn.model_selection import train_test_split
+from sklearn import datasets, linear_model, metrics
+digits = datasets.load_digits()
+X = digits.data
+y = digits.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4,
+random_state=1)
+reg = linear_model.LogisticRegression(max_iter=5000)
+reg.fit(X_train, y_train)
+y_pred = reg.predict(X_test)
+print("Logistic Regression model accuracy (in %):",
+metrics.accuracy_score(y_test, y_pred) * 100)
+
+
+
+
+
+Ordinal
+import mord
+import mord
+from sklearn.model_selection import train_test_split
+from sklearn import datasets, metrics
+digits = datasets.load_digits()
+X = digits.data
+y = digits.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4,
+random_state=1)
+model = mord.OrdinalRidge(alpha=1.0)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print("Ordinal Regression accuracy (in %):", metrics.accuracy_score(y_test,
+y_pred) * 100)
+Output:

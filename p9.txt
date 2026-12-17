@@ -1,0 +1,39 @@
+i. Scatter plot
+ii. Distribution plot
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.linear_model import LinearRegression
+df_start = pd.read_csv('startup.csv')
+print(df_start.head())
+print(df_start.describe())
+sns.displot(df_start['Profit'], kde=True, color='blue')
+plt.title('Profit Distribution Plot')
+plt.show()
+plt.scatter(df_start['R&D Spend'], df_start['Profit'], color='lightcoral')
+plt.title('Profit vs R&D Spend')
+plt.xlabel('R&D Spend')
+plt.ylabel('Profit')
+plt.box(False)
+plt.show()
+X = df_start.iloc[:, :-1].values
+y = df_start.iloc[:, -1].values
+ct = ColumnTransformer(transformers=[('encoder', OneHotEncoder(), [3])],
+remainder='passthrough')
+X = np.array(ct.fit_transform(X))
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2,
+random_state=0)
+regressor = LinearRegression()
+regressor.fit(X_train, y_train)
+y_pred = regressor.predict(X_test)
+np.set_printoptions(precision=2)
+result = np.concatenate((y_pred.reshape(len(y_pred), 1),
+y_test.reshape(len(y_test), 1)), axis=1)
+print("Predicted vs Actual Results:")
+print(result)
+print(f'Coefficients: {regressor.coef_}')
+print(f'Intercept: {regressor.intercept_}')

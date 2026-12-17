@@ -1,0 +1,52 @@
+import pandas as pd
+data = pd.read_csv(‘Data.csv’)
+df = pd.DataFrame(data)
+print(df.dtypes)
+
+
+print(df['Name’])
+
+
+df.info()
+
+
+print("Shape:", df.shape)
+
+
+df['Address'] = ['Addr1', 'Addr2', 'Addr3', 'Addr4', 'Addr5', 'Addr6', 'Addr7',
+'Addr8', 'Addr9', 'Addr10']
+print("\nDataframe after adding Address column")
+print(df)
+df = df.drop('Address', axis=1)
+print("\nDataFrame after deleting Address column:")
+print(df)
+
+
+filtered_df = df[df['Height'] == 5.5]
+print("\nFiltered DataFrame (Height = ‘5.5'):")
+print(filtered_df)
+
+
+
+sorted_df = df.sort_values('Height', ascending=True)
+print("\nSorted DataFrame ")
+print(sorted_df)
+average_height = df['Height'].mean()
+print("\nAverage Salary:", average_height )
+
+
+
+import pandas as pd
+df.drop_duplicates(inplace=True)
+print(df)
+df1 = pd.DataFrame({
+'ID': [1, 2, 3, 4],
+'Name': ['John', 'Anna', 'Peter', 'Linda'],
+'Age': [28, 22, 35, 32]})
+df2 = pd.DataFrame({
+'ID': [3, 4, 5, 6],
+'City': ['New York', 'Berlin', 'Paris', 'Tokyo'],
+'Salary': [70000, 80000, 50000, 60000]})
+inner_merge = pd.merge(df1, df2, on='ID', how='inner')
+print("\nInner Merge:")
+print(inner_merge)
